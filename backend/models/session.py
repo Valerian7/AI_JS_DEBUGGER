@@ -30,6 +30,7 @@ class BrowserType(Enum):
     """浏览器类型枚举"""
     CHROME = "chrome"
     EDGE = "edge"
+    CHROME_CUSTOM = "chrome_custom"
 
 
 @dataclass
@@ -41,6 +42,9 @@ class BreakpointConfig:
     column: Optional[int] = None
     column_number: Optional[int] = None
     xhr_url: Optional[str] = None
+    chrome_path: Optional[str] = None  # 第三方Chrome内核路径
+    browser_connection_mode: Optional[str] = None  # 浏览器连接模式
+    existing_browser_port: Optional[int] = None  # 已打开浏览器的端口
     scope_max_depth: int = 5  # 作用域变量提取深度
     scope_max_total_props: int = 15  # 作用域变量提取总数量
 
@@ -168,6 +172,24 @@ class DebugSession:
         browser_key = self.browser_type.value
         browser_cfg = app_config.get('browser', {}) or {}
 
+        # 处理第三方Chrome内核浏览器
+        if self.browser_type == BrowserType.CHROME_CUSTOM:
+            # 优先从会话配置中获取
+            if hasattr(self.config, 'chrome_path') and self.config.chrome_path:
+                expanded_path = os.path.expanduser(self.config.chrome_path.strip())
+                if os.path.exists(expanded_path):
+                    return expanded_path
+                raise FileNotFoundError(f'第三方Chrome内核路径无效，请确认 {expanded_path} 是否存在')
+            # 然后从全局配置中获取
+            custom_path = browser_cfg.get('chrome_custom_path')
+            if custom_path:
+                expanded_path = os.path.expanduser(custom_path.strip())
+                if os.path.exists(expanded_path):
+                    return expanded_path
+                raise FileNotFoundError(f'第三方Chrome内核路径无效（来源：config），请确认 {expanded_path} 是否存在')
+            raise FileNotFoundError('未找到第三方Chrome内核浏览器路径，请在配置中指定')
+
+        # 处理标准浏览器
         env_override = os.environ.get(f'AI_DEBUGGER_{browser_key.upper()}_PATH')
         custom_path = browser_cfg.get(f'{browser_key}_path')
 
