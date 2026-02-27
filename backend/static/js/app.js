@@ -240,6 +240,62 @@ function initBreakpointModeToggle() {
     syncJsFileRequirement(!initialMode || initialMode.value === 'js');
 }
 
+function initBrowserTypeToggle() {
+    const browserSelect = document.getElementById('browser-type');
+    const customChromePathContainer = document.getElementById('custom-chrome-path-container');
+    const customChromePathInput = document.getElementById('custom-chrome-path');
+
+    if (browserSelect && customChromePathContainer) {
+        const updateCustomChromePathVisibility = () => {
+            if (browserSelect.value === 'chrome_custom') {
+                customChromePathContainer.style.display = 'block';
+                if (customChromePathInput) {
+                    customChromePathInput.required = true;
+                }
+            } else {
+                customChromePathContainer.style.display = 'none';
+                if (customChromePathInput) {
+                    customChromePathInput.required = false;
+                    customChromePathInput.setCustomValidity('');
+                }
+            }
+        };
+
+        browserSelect.addEventListener('change', updateCustomChromePathVisibility);
+        updateCustomChromePathVisibility();
+    }
+}
+
+function initBrowserConnectionModeToggle() {
+    const connectionModeRadios = document.querySelectorAll('input[name="browser-connection-mode"]');
+    const existingBrowserPortContainer = document.getElementById('existing-browser-port-container');
+    const existingBrowserPortInput = document.getElementById('existing-browser-port');
+
+    if (connectionModeRadios && existingBrowserPortContainer) {
+        const updateExistingBrowserPortVisibility = () => {
+            const selectedMode = document.querySelector('input[name="browser-connection-mode"]:checked').value;
+            if (selectedMode === 'existing') {
+                existingBrowserPortContainer.style.display = 'block';
+                if (existingBrowserPortInput) {
+                    existingBrowserPortInput.required = true;
+                }
+            } else {
+                existingBrowserPortContainer.style.display = 'none';
+                if (existingBrowserPortInput) {
+                    existingBrowserPortInput.required = false;
+                    existingBrowserPortInput.setCustomValidity('');
+                }
+            }
+        };
+
+        connectionModeRadios.forEach(radio => {
+            radio.addEventListener('change', updateExistingBrowserPortVisibility);
+        });
+
+        updateExistingBrowserPortVisibility();
+    }
+}
+
 
 function initDebugConfigForm() {
     const form = document.getElementById('debug-config-form');
@@ -265,6 +321,24 @@ function initDebugConfigForm() {
                     scope_max_total_props: scopeMaxTotalProps
                 }
             };
+
+            // Add custom Chrome path if selected
+            if (formData.browser_type === 'chrome_custom') {
+                const customChromePath = document.getElementById('custom-chrome-path').value;
+                if (customChromePath) {
+                    formData.config.chrome_path = customChromePath;
+                }
+            }
+
+            // Add browser connection mode and existing port if selected
+            const connectionMode = document.querySelector('input[name="browser-connection-mode"]:checked').value;
+            formData.config.browser_connection_mode = connectionMode;
+            if (connectionMode === 'existing') {
+                const existingPort = document.getElementById('existing-browser-port').value;
+                if (existingPort) {
+                    formData.config.existing_browser_port = parseInt(existingPort);
+                }
+            }
 
             if (formData.breakpoint_mode === 'js') {
                 const jsFileValue = (jsFileInput?.value || '').trim();
@@ -917,6 +991,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNavbarScroll();
     initBreakpointModeToggle();
+    initBrowserTypeToggle();
+    initBrowserConnectionModeToggle();
     initDebugConfigForm();
     initAIProviderOptions();
 

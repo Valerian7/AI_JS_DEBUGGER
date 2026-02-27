@@ -177,7 +177,35 @@
                                 <select class="form-select" id="browser-type">
                                     <option value="chrome">Google Chrome</option>
                                     <option value="edge">Microsoft Edge</option>
+                                    <option value="chrome_custom">第三方Chrome内核</option>
                                 </select>
+                            </div>
+
+                            <!-- Custom Chrome Path -->
+                            <div class="form-group" id="custom-chrome-path-container" style="display: none;">
+                                <label class="form-label">第三方Chrome内核路径</label>
+                                <input type="text" class="form-input" id="custom-chrome-path" placeholder="例如: C:\\Program Files\\Google\\Chrome\\chrome.exe">
+                            </div>
+
+                            <!-- Browser Connection Mode -->
+                            <div class="form-group">
+                                <label class="form-label">浏览器连接模式</label>
+                                <div style="display: flex; gap: 12px;">
+                                    <label style="flex: 1; cursor: pointer;">
+                                        <input type="radio" name="browser-connection-mode" value="new" checked style="margin-right: 8px;">
+                                        启动新浏览器
+                                    </label>
+                                    <label style="flex: 1; cursor: pointer;">
+                                        <input type="radio" name="browser-connection-mode" value="existing" style="margin-right: 8px;">
+                                        连接已打开的浏览器
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Existing Browser Debug Port -->
+                            <div class="form-group" id="existing-browser-port-container" style="display: none;">
+                                <label class="form-label">已打开浏览器的调试端口</label>
+                                <input type="number" class="form-input" id="existing-browser-port" placeholder="默认: 9222" value="9222" min="1" max="65535">
                             </div>
 
                             <!-- Breakpoint Mode -->
