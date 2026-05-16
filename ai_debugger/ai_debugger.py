@@ -17,7 +17,6 @@ async def continuous_debugging(client, breakpoint_mode="js", duration=300, js_re
     该函数实现了一个自动化的调试循环，通过AI分析断点处的代码和变量状态，
     自动决定下一步调试操作（步入、步出或步过），并记录调试信息用于后续分析。
     """
-    import modules.utils
     modules.utils._debug_session_filename = None
     
     

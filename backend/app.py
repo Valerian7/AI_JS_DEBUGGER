@@ -81,10 +81,6 @@ def internal_error(error):
         'message': 'An unexpected error occurred'
     }), 500
 
-def create_app():
-    """应用工厂函数"""
-    return app, socketio
-
 if __name__ == '__main__':
     logger.info('Starting AI_JS_DEBUGGER Flask Application...')
     socketio.run(app,
