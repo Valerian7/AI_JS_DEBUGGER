@@ -643,24 +643,15 @@ async def get_code_context(client, script_id, line_number, column_number):
 
 
 
-async def get_script_url_by_id(client, script_id):
-    """
-    通过脚本源代码尝试获取 URL（此处直接返回脚本ID，扩展逻辑时可根据需要解析 URL）
-    """
-    source = await get_script_source(client, script_id)
-    if not source:
-        return f"脚本ID: {script_id}"
-    return f"脚本ID: {script_id}"
+
 
 
 async def get_call_stack(callFrames):
-    """
-    获取格式化的调用堆栈信息
-    """
+    """获取格式化的调用堆栈信息"""
+    if not callFrames:
+        return []
     call_stack = []
     for i, frame in enumerate(callFrames):
-        function_name = frame.get("functionName") or "<匿名函数>"
-        url = frame.get("url", "")
         line_number = frame["location"]["lineNumber"] + 1
         column_number = frame["location"].get("columnNumber", 0) + 1
         if url:

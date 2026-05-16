@@ -283,12 +283,6 @@ def start_session(session_id):
             output_thread = threading.Thread(target=_capture_browser_output, daemon=True)
             output_thread.start()
 
-            resolved_endpoint = _resolve_devtools_endpoint()
-            if resolved_endpoint:
-                logger.info(f'Session {session_id}: Resolved DevTools endpoint: {resolved_endpoint}')
-            else:
-                logger.debug(f'Session {session_id}: DevTools endpoint not resolved from file/stdout within timeout')
-
             resolved_endpoint = _resolve_devtools_endpoint(wait_seconds=6.0)
             if resolved_endpoint:
                 logger.info(f'Session {session_id}: Resolved DevTools endpoint: {resolved_endpoint}')
@@ -342,7 +336,6 @@ def start_session(session_id):
                     from modules.cdp.cdp_client import CDPClient
                     from modules.debug.debug_processor import set_breakpoint, set_xhr_breakpoint, set_xhr_new_breakpoint
                     from ai_debugger.ai_debugger import continuous_debugging
-                    from backend.app import socketio
 
                     import asyncio
 

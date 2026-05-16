@@ -5,6 +5,19 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 且本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.4.2] - 2026-05-16
+### 优化
+- 清理项目冗余代码，提升代码质量
+- 移除重复导入 `modules.utils`
+- 移除重复调用 `_resolve_devtools_endpoint`
+- 删除未使用的 `get_script_url_by_id` 函数
+- 删除未使用的 `create_app` 函数
+- 删除冗余的 `socket.io.min.js` 文件（约 42KB）
+
+### 文档
+- 新增 [冗余代码清理报告](./docs/REDFUNDANCY_REPORT.md)
+- 详情见 [docs/REDFUNDANCY_REPORT.md](./docs/REDFUNDANCY_REPORT.md)
+
 ## [0.4.1] - 2025-11-23
 ### 优化
 - 优化jsvmp处理
